@@ -1,0 +1,45 @@
+Rules
+Every device must be on the same Wi-Fi or hotspot.
+Only the server laptop runs the project. The other devices only use a browser.
+Start the chat server first (Terminal 1), then Flask (Terminal 2).
+Always use the server laptop's current IPv4 address. It changes when the network changes.
+Use http://, never https://, and always add :5000.
+Each device registers a different username (at least 2 letters, with a 4-digit PIN).
+Set the network to Private in Windows, and allow port 5000 in the firewall.
+Never close the server laptop or its terminals during the demo.
+Keep the laptop plugged in and stop it from sleeping.
+Press Ctrl + F5 in the browser if the page looks old.
+Commands
+
+On the server laptop:
+
+Step	Command	Where
+1. Find the IP	ipconfig	Command Prompt. Read IPv4 Address under Wireless LAN adapter Wi-Fi
+2. Open the firewall (once)	New-NetFirewallRule -DisplayName "CampusConnect Flask 5000" -Direction Inbound -Protocol TCP -LocalPort 5000 -Action Allow	PowerShell as Administrator, pasted once
+3. Activate the environment	venv\Scripts\activate	Both VS Code terminals, inside CampusConnect_PartB
+4. Start the chat server	python -m server.tcp_server	Terminal 1
+5. Start the website	python app.py	Terminal 2
+6. Test on the laptop	Open http://127.0.0.1:5000/	Browser
+7. Stop	Ctrl + C	Each terminal
+
+If activating fails: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+On another laptop (check the connection):
+
+Test-NetConnection <SERVER_IP> -Port 5000
+
+You need TcpTestSucceeded : True. Phones skip this check.
+
+On every device, in a browser:
+
+http://<SERVER_IP>:5000
+
+Your last IP was 10.242.255.48, so that would be http://10.242.255.48:5000. Run ipconfig again to be sure.
+
+If it does not work
+Problem	Fix
+Page does not open	Same network? Correct IP? Both programs running? Firewall rule? Private network?
+TcpTestSucceeded : False	The firewall rule is missing, the IP is wrong, or the network blocks devices from each other. Try a phone hotspot
+"Chat server is not running"	Start Terminal 1
+IP address changed	Run ipconfig again and use the new address
+Firewall error "Access is denied"	PowerShell is not running as Administrator

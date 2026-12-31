@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="app-header">
+        <div>
+            <h1>CampusConnect</h1>
+            <p class="subtitle">University Network Chat</p>
+        </div>
+        <div id="connection-status" class="status status-offline">Disconnected</div>
+    </header>
+
+    <main class="app-main">
+
+        <!-- Shown before the user joins -->
+        <section id="login-section" class="card login-card">
+            <div class="tabs" role="tablist">
+                <button type="button" id="tab-login" class="tab active" role="tab" aria-selected="true">Login</button>
+                <button type="button" id="tab-register" class="tab" role="tab" aria-selected="false">Register</button>
+            </div>
+
+            <h2 id="auth-title">Login to the chat</h2>
+
+            <form id="login-form" autocomplete="off">
+                <label for="username-input">Username</label>
+                <input
+                    type="text"
+                    id="username-input"
+                    maxlength="20"
+                    placeholder="At least 2 letters"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    required
+                >
+
+                <label for="pin-input">PIN (4 digits)</label>
+                <input
+                    type="password"
+                    id="pin-input"
+                    maxlength="4"
+                    inputmode="numeric"
+                    pattern="[0-9]{4}"
+                    placeholder="4 digits"
+                    autocomplete="off"
+                    required
+                >
+
+                <div id="confirm-pin-group" hidden>
+                    <label for="confirm-pin-input">Confirm PIN</label>
+                    <input
+                        type="password"
+                        id="confirm-pin-input"
+                        maxlength="4"
+                        inputmode="numeric"
+                        pattern="[0-9]{4}"
+                        placeholder="Type the PIN again"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button type="submit" id="connect-button">Login</button>
+            </form>
+
+            <p id="login-hint" class="hint-text">
+                First time here? Open the Register tab and create a PIN.
+            </p>
+            <p id="login-error" class="error-text" role="alert"></p>
+        </section>
+
+        <!-- Shown after the user joins -->
+        <section id="chat-section" class="chat-layout" hidden>
+
+            <!-- Left side: your name and the list of chats -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="me-info">
+                        <span id="me-avatar" class="member-avatar"></span>
+                        <span id="me-name" class="me-name"></span>
+                    </div>
+                    <button type="button" id="disconnect-button" class="disconnect-button">Disconnect</button>
+                </div>
+                <h2 class="sidebar-title">Chats</h2>
+                <ul id="users-list" class="chat-list"></ul>
+            </aside>
+
+            <!-- Right side: the open conversation -->
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <button type="button" id="back-button" class="back-button" aria-label="Back to chats">&#8592;</button>
+                    <span id="chat-avatar" class="member-avatar avatar-group"></span>
+                    <div class="chat-title-box">
+                        <div id="chat-title" class="chat-title"></div>
+                        <div id="chat-subtitle" class="chat-subtitle"></div>
+                    </div>
+                </div>
+
+                <div id="messages" class="messages"></div>
+
+                <form id="message-form" class="message-form">
+                    <input
+                        type="text"
+                        id="message-input"
+                        maxlength="500"
+                        placeholder="Type a message"
+                        autocomplete="off"
+                    >
+                    <button type="submit" id="send-button">Send</button>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
